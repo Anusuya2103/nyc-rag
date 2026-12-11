@@ -1,0 +1,12 @@
+{
+  "silver": {
+    "success": true,
+    "sample_rows": 5000,
+    "statistics": "{'evaluated_expectations': 23, 'successful_expectations': 23, 'unsuccessful_expectations': 0, 'success_percent': 100.0}"
+  },
+  "bronze_sample": {
+    "success": false,
+    "sample_rows": 5000,
+    "statistics": "{'evaluated_expectations': 6, 'successful_expectations': 4, 'unsuccessful_expectations': 2, 'success_percent': 66.66666666666666}"
+  }
+}

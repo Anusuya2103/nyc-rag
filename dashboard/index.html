@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#183b31">
+    <title>NYC Taxi | Operations</title>
+    <link rel="stylesheet" href="/assets/styles.css">
+    <script src="/assets/dashboard.js" defer></script>
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar" aria-label="Primary navigation">
+        <a class="brand" href="#overview" aria-label="NYC Taxi dashboard home">
+          <span class="brand-mark" aria-hidden="true">NY</span>
+          <span class="brand-copy"><strong>NYC TAXI</strong><small>DATA OPERATIONS</small></span>
+        </a>
+        <div class="sidebar-label">WORKSPACE</div>
+        <nav class="nav-list">
+          <a class="nav-link is-active" href="#overview"><span class="nav-number">01</span>Overview</a>
+          <a class="nav-link" href="#zones"><span class="nav-number">02</span>Pickup zones</a>
+          <a class="nav-link" href="#demand"><span class="nav-number">03</span>Demand profile</a>
+          <a class="nav-link" href="#assistant"><span class="nav-number">04</span>Ask the data</a>
+        </nav>
+        <div class="sidebar-bottom">
+          <div class="pipeline-status"><span class="status-dot" id="data-status-dot"></span><span id="data-status">Connecting to data</span></div>
+          <div class="sidebar-foot">YELLOW TAXI <span>JAN 2024</span></div>
+        </div>
+      </aside>
+
+      <main class="main-content" id="overview">
+        <header class="topbar">
+          <div class="breadcrumb">ANALYTICS <span>/</span> OPERATIONS</div>
+          <div class="topbar-right"><span class="live-indicator"><i></i> LIVE DATA</span><span class="period-chip" id="period-chip">JAN 2024</span></div>
+        </header>
+
+        <section class="page-heading">
+          <div>
+            <p class="eyebrow">NEW YORK CITY / YELLOW TAXI</p>
+            <h1>Trip operations</h1>
+            <p class="heading-copy">Volume, fares, and pickup demand across the city.</p>
+          </div>
+          <div class="updated-label"><span class="updated-mark"></span><span id="updated-at">Loading data</span></div>
+        </section>
+
+        <section class="filter-row" aria-label="Dashboard filters">
+          <label class="filter-control"><span>FROM</span><input id="date-from" type="date" aria-label="Start date"></label>
+          <span class="filter-divider" aria-hidden="true">→</span>
+          <label class="filter-control"><span>TO</span><input id="date-to" type="date" aria-label="End date"></label>
+          <label class="filter-control select-control"><span>MONTH</span><select id="month-filter" aria-label="Filter by month"></select></label>
+          <label class="filter-control select-control"><span>BOROUGH</span><select id="borough-filter" aria-label="Filter by borough"><option value="all">All boroughs</option></select></label>
+          <button class="reset-button" id="reset-filters" type="button" title="Reset filters">Reset</button>
+        </section>
+
+        <section class="kpi-grid" aria-label="Key performance indicators">
+          <article class="kpi-card kpi-primary"><div class="kpi-top"><span class="kpi-label">TOTAL TRIPS</span><span class="kpi-index">01</span></div><strong id="kpi-trips">—</strong><div class="kpi-foot"><span class="kpi-accent"></span><span id="kpi-days">Across selected dates</span></div></article>
+          <article class="kpi-card"><div class="kpi-top"><span class="kpi-label">AVERAGE FARE</span><span class="kpi-index">02</span></div><strong id="kpi-fare">—</strong><div class="kpi-foot">Weighted by trip volume</div></article>
+          <article class="kpi-card"><div class="kpi-top"><span class="kpi-label">FARE REVENUE</span><span class="kpi-index">03</span></div><strong id="kpi-revenue">—</strong><div class="kpi-foot">Total amount collected</div></article>
+          <article class="kpi-card"><div class="kpi-top"><span class="kpi-label">ACTIVE ZONES</span><span class="kpi-index">04</span></div><strong id="kpi-zones">—</strong><div class="kpi-foot">Pickup locations in selection</div></article>
+        </section>
+
+        <section class="chart-grid" aria-label="Trip analytics">
+          <article class="panel trend-panel">
+            <div class="panel-heading"><div><p class="panel-kicker">VOLUME / DAILY</p><h2>Trips over time</h2></div><span class="chart-unit">TRIPS</span></div>
+            <canvas id="daily-chart" class="chart-canvas" aria-label="Line chart of daily trips"></canvas>
+            <div class="chart-footer"><span id="daily-range">Daily pickup volume</span><span class="legend-key"><i class="legend-line"></i>TRIPS</span></div>
+          </article>
+          <article class="panel borough-panel">
+            <div class="panel-heading"><div><p class="panel-kicker">DISTRIBUTION / BOROUGH</p><h2>Where trips begin</h2></div><span class="chart-unit">TRIPS</span></div>
+            <canvas id="borough-chart" class="chart-canvas" aria-label="Bar chart of trips by borough"></canvas>
+            <div class="chart-footer"><span>Pickup borough comparison</span><span class="legend-key"><i class="legend-square"></i>TRIPS</span></div>
+          </article>
+          <article class="panel zone-panel" id="zones">
+            <div class="panel-heading"><div><p class="panel-kicker">RANKING / PICKUP</p><h2>Top pickup zones</h2></div><span class="chart-unit">TOP 10</span></div>
+            <canvas id="zone-chart" class="chart-canvas chart-tall" aria-label="Bar chart of top pickup zones"></canvas>
+            <div class="chart-footer"><span>Ranked by trip count</span><span class="legend-key"><i class="legend-square legend-orange"></i>TRIPS</span></div>
+          </article>
+          <article class="panel hourly-panel" id="demand">
+            <div class="panel-heading"><div><p class="panel-kicker">DISTRIBUTION / HOUR</p><h2>Daily demand curve</h2></div><span class="chart-unit">LOCAL TIME</span></div>
+            <canvas id="hourly-chart" class="chart-canvas chart-tall" aria-label="Column chart of trips by pickup hour"></canvas>
+            <div class="chart-footer"><span>Pickup hour, 00–23</span><span class="legend-key"><i class="legend-square legend-blue"></i>TRIPS</span></div>
+          </article>
+        </section>
+
+        <section class="assistant-panel" id="assistant">
+          <div class="assistant-intro"><p class="panel-kicker">DATA ASSISTANT</p><h2>Ask the data</h2><p>Answers are grounded in the Gold tables and indexed summaries.</p></div>
+          <div class="assistant-workspace">
+            <form id="ask-form" class="ask-form">
+              <label class="sr-only" for="question-input">Ask a question about taxi data</label>
+              <input id="question-input" name="q" type="text" maxlength="1000" placeholder="Which pickup zones had the most trips?" required>
+              <button id="ask-button" type="submit"><span>Ask</span><span aria-hidden="true">↗</span></button>
+            </form>
+            <div id="answer-state" class="answer-state" aria-live="polite">Ask a question to see a data-backed answer.</div>
+            <div id="answer-result" class="answer-result" hidden>
+              <p class="answer-label">ANSWER</p>
+              <div id="answer-text" class="answer-text"></div>
+              <div class="answer-meta"><div class="confidence-wrap"><span>CONFIDENCE</span><strong id="confidence-value">0%</strong><div class="confidence-track"><i id="confidence-bar"></i></div></div><div class="source-wrap"><span>SOURCES</span><ul id="source-list"></ul></div></div>
+            </div>
+          </div>
+        </section>
+
+        <footer class="page-footer"><span>NYC TAXI DATA PLATFORM</span><span>DELTA GOLD LAYER <i></i> FASTAPI</span></footer>
+      </main>
+    </div>
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  </body>
+</html>

@@ -1,0 +1,18 @@
+import os
+from dotenv import load_dotenv
+load_dotenv()
+DATA_DIR = os.getenv("DATA_DIR", "./data")
+DELTA_DIR = os.getenv("DELTA_DIR", "./delta")
+QDRANT_HOST = os.getenv("QDRANT_HOST", "localhost")
+QDRANT_PORT = int(os.getenv("QDRANT_PORT", "6333"))
+OLLAMA_HOST = os.getenv("OLLAMA_HOST", "http://localhost:11434")
+OLLAMA_MODEL = os.getenv("OLLAMA_MODEL", "llama3.2:3b")
+EMBED_MODEL = os.getenv("EMBED_MODEL", "BAAI/bge-small-en-v1.5")
+GOLD_DIR = os.getenv("GOLD_DIR", "./delta/gold")
+GE_REPORT = os.getenv("GE_REPORT", "./ge_reports/ge_result.json")
+BRONZE = os.path.join(DELTA_DIR, "bronze")
+SILVER = os.path.join(DELTA_DIR, "silver")
+GOLD_DAILY = os.path.join(DELTA_DIR, "gold", "daily_kpis")
+GOLD_ZONE_DAILY = os.path.join(DELTA_DIR, "gold", "zone_daily_kpis")
+GOLD_ZONE_MONTHLY = os.path.join(DELTA_DIR, "gold", "zone_monthly_kpis")
+GOLD_HOURLY = os.path.join(DELTA_DIR, "gold", "hourly_demand")
